@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>라이팅 플러스</title>
+  <meta name="description" content="AI를 배우고 있는 초보 라이팅 디렉터, 라이팅 플러스의 홈페이지입니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --purple: #6f6283;
+      --purple-soft: #a99cba;
+      --teal: #4e7d78;
+      --teal-soft: #8fb3ad;
+      --bg: #f3f1f4;
+      --card: #ffffff;
+      --ink: #2e2b33;
+      --muted: #6b6672;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* ---------- 맨 위 소개 영역 ---------- */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 24px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.18), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(143,179,173,0.35), transparent 45%),
+        linear-gradient(135deg, var(--purple) 0%, #5d6b84 50%, var(--teal) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      /* 은은한 빛줄기 느낌 */
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      width: 60vw;
+      height: 160%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), transparent 70%);
+      transform: translateX(-50%) rotate(18deg);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 999px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      font-size: clamp(44px, 9vw, 88px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .hero h1 span { color: #d9ecea; }
+    .hero p {
+      margin-top: 20px;
+      font-size: clamp(17px, 2.6vw, 22px);
+      opacity: 0.92;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      font-size: 13px;
+      opacity: 0.7;
+      letter-spacing: 0.1em;
+    }
+
+    /* ---------- 공통 섹션 ---------- */
+    section { max-width: 1040px; margin: 0 auto; padding: 96px 24px 0; }
+    .section-label {
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: clamp(28px, 4.5vw, 38px);
+      margin: 8px 0 32px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- 소개 ---------- */
+    .about {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(80, 70, 100, 0.08);
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .about strong { color: var(--purple); }
+
+    /* ---------- 좋아하는 것 ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(80, 70, 100, 0.08);
+      transition: transform 0.3s ease;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card-visual { height: 170px; }
+    .card-body { padding: 24px; }
+    .card h3 { font-size: 20px; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    .v-nature {
+      background:
+        radial-gradient(circle at 75% 30%, #f1e9d8 0 12%, transparent 13%),
+        linear-gradient(180deg, #b9c9d6 0%, #a9bfba 55%, var(--teal) 56%, #3f6762 100%);
+    }
+    .v-product {
+      background:
+        radial-gradient(ellipse at 50% 88%, rgba(0,0,0,0.18) 0 18%, transparent 30%),
+        radial-gradient(circle at 50% 52%, #e8e2ef 0 22%, transparent 23%),
+        linear-gradient(180deg, #8d80a2 0%, var(--purple) 100%);
+    }
+    .v-light {
+      background:
+        conic-gradient(from 200deg at 15% 0%, transparent 0deg, rgba(255,255,255,0.55) 18deg, transparent 40deg),
+        linear-gradient(135deg, #5d6b84, var(--purple-soft));
+    }
+
+    /* ---------- 팔레트 ---------- */
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+    }
+    .swatch {
+      border-radius: 16px;
+      height: 120px;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ---------- 아래 ---------- */
+    footer {
+      text-align: center;
+      padding: 96px 24px 48px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer a {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    footer a:hover { background: var(--teal); }
+
+    @media (max-width: 600px) {
+      .about { padding: 28px; font-size: 16px; }
+      section { padding-top: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="badge">LIGHTING DIRECTOR</div>
+    <h1>라이팅 <span>플러스</span></h1>
+    <p>AI를 배우고 있는 초보 라이팅 디렉터입니다.</p>
+    <div class="scroll-hint">SCROLL ↓</div>
+  </header>
+
+  <section>
+    <div class="section-label">About</div>
+    <h2>안녕하세요 👋</h2>
+    <div class="about">
+      빛으로 사물의 분위기를 만드는 일을 좋아하는 <strong>라이팅 플러스</strong>입니다.
+      지금은 <strong>AI</strong>를 배우며 조명과 이미지 작업에 새로운 방법을 더해 보고 있어요.
+      이곳에 배우고 만든 것들을 하나씩 기록해 나갈 예정입니다.
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Favorites</div>
+    <h2>제가 좋아하는 것들</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-visual v-nature"></div>
+        <div class="card-body">
+          <h3>자연스러운 사물의 풍경</h3>
+          <p>꾸미지 않은 빛 속에 놓인 사물들이 만들어내는 고요한 장면을 좋아해요.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-visual v-product"></div>
+        <div class="card-body">
+          <h3>제품 사진</h3>
+          <p>조명 하나로 제품의 질감과 매력이 달라지는 순간이 늘 흥미로워요.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-visual v-light"></div>
+        <div class="card-body">
+          <h3>AI와 빛</h3>
+          <p>AI를 활용해 조명과 이미지 작업을 더 넓혀 가는 중이에요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Mood</div>
+    <h2>나의 색</h2>
+    <div class="palette">
+      <div class="swatch" style="background:#6f6283">Muted Purple</div>
+      <div class="swatch" style="background:#a99cba">Soft Lilac</div>
+      <div class="swatch" style="background:#5d6b84">Dusk Blue</div>
+      <div class="swatch" style="background:#4e7d78">Blue Green</div>
+      <div class="swatch" style="background:#8fb3ad">Mist Teal</div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://github.com/jays0617">GitHub 보러 가기</a>
+    <div>© 2026 라이팅 플러스</div>
+  </footer>
+
+</body>
+</html>
